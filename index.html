@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио — Круговая галерея</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <main class="scene">
+        <div class="blueprint-rings">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-middle"></div>
+            <div class="ring ring-inner"></div>
+        </div>
+
+        <a href="#page-series" class="callout callout-1">
+            <span class="callout-stem"></span>
+            <h3>Серия I</h3>
+            <p>Документальные наблюдения и световые этюды, снятые в течение года на плёнку и цифру.</p>
+        </a>
+
+        <a href="#page-about" class="callout callout-2">
+            <span class="callout-stem"></span>
+            <h3>О проекте</h3>
+            <p>Круговая экспозиция работ. Наведите курсор на карточку, чтобы остановить движение.</p>
+        </a>
+
+        <a href="#page-locations" class="callout callout-3">
+            <span class="callout-stem"></span>
+            <h3>Локации</h3>
+            <p>Городская среда, архитектура и портреты людей в естественном освещении.</p>
+        </a>
+
+        <a href="#page-archive" class="callout callout-4">
+            <span class="callout-stem"></span>
+            <h3>Архив 2026</h3>
+            <p>Избранные кадры из личных и коммерческих съёмок.</p>
+        </a>
+
+        <a href="#page-contacts" class="callout callout-5">
+            <span class="callout-stem"></span>
+            <h3>Контакты</h3>
+            <p>Открыт к сотрудничеству и съёмкам. Связь через Telegram или почту.</p>
+        </a>
+
+        <a href="#page-details" class="callout callout-6">
+            <span class="callout-stem"></span>
+            <h3>Детали</h3>
+            <p>Свет, фактура и композиция каждого кадра.</p>
+        </a>
+
+        <div class="orbit-tilt">
+            <!-- Изменили --total на 11, потому что на внешнем кольце теперь 11 фото (и 3 внутри = 14) -->
+            <div class="photo-orbit" style="--total: 11;">
+                <a href="#photo-1" class="orbit-item" style="--i: 0;"><img src="./images/1.jpg" alt="Фото 1"></a>
+                <a href="#photo-2" class="orbit-item" style="--i: 1;"><img src="./images/2.jpg" alt="Фото 2"></a>
+                <a href="#photo-3" class="orbit-item" style="--i: 2;"><img src="./images/3.jpg" alt="Фото 3"></a>
+                <a href="#photo-4" class="orbit-item" style="--i: 3;"><img src="./images/4.jpg" alt="Фото 4"></a>
+                <a href="#photo-5" class="orbit-item" style="--i: 4;"><img src="./images/5.jpg" alt="Фото 5"></a>
+                <a href="#photo-6" class="orbit-item" style="--i: 5;"><img src="./images/6.jpg" alt="Фото 6"></a>
+                <a href="#photo-7" class="orbit-item" style="--i: 6;"><img src="./images/7.jpg" alt="Фото 7"></a>
+                <a href="#photo-8" class="orbit-item" style="--i: 7;"><img src="./images/8.jpg" alt="Фото 8"></a>
+                <a href="#photo-9" class="orbit-item" style="--i: 8;"><img src="./images/9.jpg" alt="Фото 9"></a>
+                <a href="#photo-10" class="orbit-item" style="--i: 9;"><img src="./images/10.jpg" alt="Фото 10"></a>
+                <!-- Добавили 14-ю фотографию на внешнюю орбиту -->
+                <a href="#photo-14" class="orbit-item" style="--i: 10;"><img src="./images/14.jpg" alt="Фото 14"></a>
+
+                <!-- 3 фотографии на внутренней орбите -->
+                <a href="#photo-11" class="orbit-item inner-item" style="--i: 1.8;"><img src="./images/11.jpg"
+                        alt="Фото 11"></a>
+                <a href="#photo-12" class="orbit-item inner-item" style="--i: 5.6;"><img src="./images/12.jpg"
+                        alt="Фото 12"></a>
+                <a href="#photo-13" class="orbit-item inner-item" style="--i: 9.2;"><img src="./images/13.jpg"
+                        alt="Фото 13"></a>
+            </div>
+        </div>
+    </main>
+
+    <section id="page-series" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <h2>Серия I</h2>
+            <p>Здесь можно подробно рассказать о вашей первой серии снимков, идее съёмки и используемой технике.</p>
+        </div>
+    </section>
+
+    <section id="page-about" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <h2>О проекте</h2>
+            <p>Информация о вас как о фотографе, вашем подходе к работе и участии в выставках или публикациях.</p>
+        </div>
+    </section>
+
+    <section id="page-locations" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <h2>Локации</h2>
+            <p>Описание мест и городов, где были сделаны фотографии из этой коллекции.</p>
+        </div>
+    </section>
+
+    <section id="page-archive" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <h2>Архив 2026</h2>
+            <p>Хронология съёмок и заметки из фотодневника за 2026 год.</p>
+        </div>
+    </section>
+
+    <section id="page-contacts" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← назад к орбите</a>
+            <h2>контакты</h2>
+
+            <div class="social-links">
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer">telegram</a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">*****gram</a>
+                <a href="https://vk.com" target="_blank" rel="noopener noreferrer">вконтакте</a>
+                <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">pinterest</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-details" class="inner-page">
+        <div class="inner-page-box">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <h2>Детали</h2>
+            <p>Заметки о работе со светом, плёнкой, печатью и оформлением работ.</p>
+        </div>
+    </section>
+
+    <section id="photo-1" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/1.jpg" alt="Фото 1">
+            <h2>Кадр № 01</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-2" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/2.jpg" alt="Фото 2">
+            <h2>Кадр № 02</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-3" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/3.jpg" alt="Фото 3">
+            <h2>Кадр № 03</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-4" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/4.jpg" alt="Фото 4">
+            <h2>Кадр № 04</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-5" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/5.jpg" alt="Фото 5">
+            <h2>Кадр № 05</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-6" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/6.jpg" alt="Фото 6">
+            <h2>Кадр № 06</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-7" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/7.jpg" alt="Фото 7">
+            <h2>Кадр № 07</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-8" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/8.jpg" alt="Фото 8">
+            <h2>Кадр № 08</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-9" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/9.jpg" alt="Фото 9">
+            <h2>Кадр № 09</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-10" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/10.jpg" alt="Фото 10">
+            <h2>Кадр № 10</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-11" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/11.jpg" alt="Фото 11">
+            <h2>Кадр № 11</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-12" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/12.jpg" alt="Фото 12">
+            <h2>Кадр № 12</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <section id="photo-13" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/13.jpg" alt="Фото 13">
+            <h2>Кадр № 13</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+
+    <!-- Новая страница для 14-й фотографии -->
+    <section id="photo-14" class="inner-page">
+        <div class="inner-page-box photo-view">
+            <a href="#" class="back-btn">← Назад к орбите</a>
+            <img src="./images/14.jpg" alt="Фото 14">
+            <h2>Кадр № 14</h2>
+            <p>Описание фотографии, место и год съёмки.</p>
+        </div>
+    </section>
+</body>
+
+</html>

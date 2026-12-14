@@ -1,0 +1,7 @@
+services:
+  alice-web:
+    build: .
+    container_name: alice-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped

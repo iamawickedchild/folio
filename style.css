@@ -1,0 +1,325 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #1f2328;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1400px;
+}
+
+.blueprint-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    transform: rotateX(68deg) rotateZ(-12deg);
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.ring-outer {
+    width: 78vmin;
+    height: 78vmin;
+}
+
+.ring-middle {
+    width: 56vmin;
+    height: 56vmin;
+    border-style: dashed;
+}
+
+.ring-inner {
+    width: 34vmin;
+    height: 34vmin;
+}
+
+.orbit-tilt {
+    transform-style: preserve-3d;
+    transform: rotateX(-22deg) rotateZ(-8deg);
+}
+
+.photo-orbit {
+    position: relative;
+    width: 68vmin;
+    height: 68vmin;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    animation: spinCylinder 45s linear infinite;
+}
+
+/* Пауза вращения при наведении на любую карточку */
+.photo-orbit:hover {
+    animation-play-state: paused;
+}
+
+/* Рамка-ссылка стоит строго на своей точке орбиты и никуда не сдвигается */
+.orbit-item {
+    position: absolute;
+    display: block;
+    line-height: 0;
+    cursor: pointer;
+    --radius: 33vmin;
+    transform:
+        rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(var(--radius));
+}
+
+/* Поднимаем слой карточки поверх соседей при наведении, не меняя её координаты */
+.orbit-item:hover {
+    z-index: 10;
+}
+
+/* Картинка внутри: светлый фильтр в покое и плавное увеличение из центра */
+.orbit-item img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 13vmin;
+    max-height: 13vmin;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    filter: grayscale(100%) brightness(1.18) contrast(0.85);
+    opacity: 0.85;
+    transform: scale(1);
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Увеличение на месте и возврат цвета при наведении курсора */
+.orbit-item:hover img {
+    transform: scale(1.45);
+    filter: none;
+    opacity: 1;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.orbit-item.inner-item {
+    --radius: 18vmin;
+    transform:
+        rotateY(calc(var(--i) * (360deg / var(--total)))) translateZ(var(--radius)) translateY(-2vmin);
+}
+
+.orbit-item.inner-item img {
+    max-width: 11vmin;
+    max-height: 11vmin;
+}
+
+@keyframes spinCylinder {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.callout {
+    position: absolute;
+    width: 130px;
+    font-size: 11px;
+    line-height: 1.32;
+    color: #2c2c2c;
+    text-decoration: none;
+    z-index: 5;
+    transform: skewY(-14deg);
+    transition: opacity 0.25s ease;
+}
+
+.callout:hover {
+    opacity: 0.65;
+}
+
+.callout h3 {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #000000;
+}
+
+.callout-stem {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.callout-1 {
+    bottom: calc(50% + 23vmin);
+    right: calc(50% + 14vmin);
+}
+
+.callout-1 .callout-stem {
+    top: 100%;
+    left: 0;
+    width: 1px;
+    height: 11vmin;
+    margin-top: 4px;
+}
+
+.callout-2 {
+    bottom: calc(50% + 26vmin);
+    left: calc(50% + 2vmin);
+}
+
+.callout-2 .callout-stem {
+    top: 100%;
+    left: 0;
+    width: 1px;
+    height: 13vmin;
+    margin-top: 4px;
+}
+
+.callout-3 {
+    top: calc(50% - 2vmin);
+    right: calc(50% + 36vmin);
+}
+
+.callout-3 .callout-stem {
+    top: 4px;
+    left: 100%;
+    width: 4vmin;
+    height: 1px;
+    margin-left: 6px;
+}
+
+.callout-4 {
+    bottom: calc(50% + 2vmin);
+    left: calc(50% + 36vmin);
+}
+
+.callout-4 .callout-stem {
+    bottom: 6px;
+    right: 100%;
+    width: 4vmin;
+    height: 1px;
+    margin-right: 6px;
+}
+
+.callout-5 {
+    top: calc(50% + 24vmin);
+    left: calc(50% + 18vmin);
+}
+
+.callout-5 .callout-stem {
+    bottom: 100%;
+    left: 0;
+    width: 1px;
+    height: 10vmin;
+    margin-bottom: 4px;
+}
+
+.callout-6 {
+    top: calc(50% + 29vmin);
+    right: calc(50% + 6vmin);
+}
+
+.callout-6 .callout-stem {
+    bottom: 100%;
+    left: 0;
+    width: 1px;
+    height: 9vmin;
+    margin-bottom: 4px;
+}
+
+/* ВНУТРЕННИЕ СТРАНИЦЫ САЙТА */
+.inner-page {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.inner-page:target {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.inner-page-box {
+    max-width: 720px;
+    width: 100%;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #000000;
+    text-decoration: none;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 2px;
+}
+
+.back-btn:hover {
+    opacity: 0.6;
+}
+
+.inner-page-box h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.inner-page-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333333;
+}
+
+.photo-view img {
+    display: block;
+    max-width: 100%;
+    max-height: 68vh;
+    width: auto;
+    height: auto;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1f2328;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    padding-bottom: 2px;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.social-links a:hover {
+    opacity: 0.55;
+    border-color: #000000;
+}
